@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/Ung_Dung_Dat_Lich_Massage/assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <form action="" id="formLogin">
+        <h2>Đăng nhập tài khoản</h2>
+
+        <div class="inputLogin">
+            <label for="">Email</label><br>
+            <input type="text" id="emailLogin" placeholder="Email: user / admin">
+            <small class="error-message-login"></small>
+        </div>
+
+        <div class="inputLogin">
+                <label for="pass">Mật khẩu</label><br>
+                <div class="password-group">
+                   <input type="password" id="passLogin" placeholder="Nhập mật khẩu">
+                   <i class="fa-solid fa-eye-slash" id="togglePasswordLogin"></i>
+                </div>
+                <small class="error-message-login"></small>
+        </div>
+
+        <button type="submit" id="submitBtn">Đăng nhập</button>
+            
+        <div id="askInputLogin">
+            <span>Chưa có tài khoản?</span>
+            <a href="./register.html">Đăng ký ngay</a>  
+        </div>
+
+    </form>
+    <script src="/Ung_Dung_Dat_Lich_Massage/assets/js/login.js"></script>
+</body>
+</html>

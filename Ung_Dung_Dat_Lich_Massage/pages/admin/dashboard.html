@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/Ung_Dung_Dat_Lich_Massage/assets/css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">Admin Dashboard</div>
+        <nav class="menu">
+            <ul>
+                <li class="menu-item active" id="menuBooking">Quản lý lịch</li>
+                <li class="menu-item" id="menuServices">Quản lý dịch vụ</li>
+                <li class="menu-item" id="home">Trang chủ</li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <a  class="logout" id="logout">Đăng xuất</a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <div id="section-booking">
+
+            <h1 class="title">Thống kê lịch tập</h1>
+            <section class="stats-grid">
+                <div class="card border-blue">
+                    <p class="card-label">Tổng số lịch Gym</p>
+                    <p class="card-value color-blue" id="totalGym">0</p>
+                </div>
+                <div class="card border-green">
+                    <p class="card-label">Tổng số lịch Yoga</p>
+                    <p class="card-value color-green" id="totalYoga">0</p>
+                </div>
+                <div class="card border-purple">
+                    <p class="card-label">Tổng số lịch Zumba</p>
+                    <p class="card-value color-purple" id="totalZumba">0</p>
+                </div>
+            </section>
+    
+            <section class="chart-container">
+                <div class="chart-placeholder">
+                    <div class="chart-column-line" id="colum-gym"></div>
+                    <div class="chart-column-line" id="colum-yoga"></div>
+                    <div class="chart-column-line" id="colum-zumba"></div>
+                </div>
+                <div class="chart-labels">
+                    <span>Gym</span>
+                    <span>Yoga</span>
+                    <span>Zumba</span>
+                </div>
+            </section>
+            <section class="filter-box">
+                <h3 class="filter-title">Bộ lọc</h3>
+                <div class="filter-inputs">
+                    <div class="form-group">
+                        <label>Lớp học</label>
+                        <select id="filterClass">
+                            <option value="all" selected>Tất cả</option>
+                            <option value="gym">GYM</option>
+                            <option value="yoga">YOGA</option>
+                            <option value="zumba">ZUMBA</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="text" placeholder="Tìm theo email" id="filterEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Ngày</label>
+                        <input type="date" id="filterDate">
+                    </div>
+                </div>
+                <button id="addBtn">Thêm lịch</button>
+            </section>
+    
+            <div class="table-wrapper">
+        <table class="booking-table">
+            <thead>
+                <tr>
+                    <th>Lớp học</th>
+                    <th>Ngày tập</th>
+                    <th>Khung giờ</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="adminTableBody">
+            </tbody>
+        </table>
+        <div class="modal-overlay" id="modalBooking" style="display:none">
+    <div class="modal-content">
+    <h2 id="titleNob">Thêm lịch</h2>
+    <form id="bookingForm">
+
+        <div class="form-group">
+            <label>Họ và tên</label>
+            <input type="text" id="nameInput">
+            <span class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="text" id="emailInput">
+            <span class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Lớp học</label>
+            <select id="classSelect">
+                <option value="" selected>Chọn lớp học</option>
+                <option value="Gym">Gym</option>
+                <option value="Yoga">Yoga</option>
+                <option value="Zumba">Zumba</option>
+            </select>
+            <span class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày tập</label>
+            <input type="date" id="dateInput">
+            <span class="error-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Khung giờ</label>
+            <select id="timeSelect">
+                <option value="" selected>Chọn khung giờ</option>
+                <option value="08:00 - 10:00">08:00 - 10:00</option>
+                <option value="14:00 - 16:00">14:00 - 16:00</option>
+                <option value="18:00 - 20:00">18:00 - 20:00</option>
+            </select>
+            <span class="error-message"></span>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-cancel" id="btnCancel">Hủy</button>
+            <button type="submit" class="btn-save" id="btnSave">Lưu</button>
+        </div>
+    </form>
+</div>
+</div>
+    </div>
+        </div>
+
+        <div id="section-services" style="display:none">
+            <div class="service-header">
+                <h1 class="title">Quản lý dịch vụ</h1>
+                <button class="btn-add-service" id="addModalBtn">Thêm dịch vụ mới</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                        <th>Tên dịch vụ</th>
+                        <th>Mô tả</th>
+                        <th>Hình ảnh</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody id="serviceTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="modalService" class="modal-admin" style="display: none;">
+    <div class="modal-content">
+        <h2 id="serviceModalTitle">Thêm dịch vụ mới</h2>
+        <form id="serviceForm">
+            <div class="form-group">
+                <label>Tên dịch vụ</label>
+                <input type="text" id="svcName" placeholder="Ví dụ: Gym, Yoga...">
+            </div>
+            <div class="form-group">
+                <label>Mô tả</label>
+                <textarea id="svcDesc" placeholder="Mô tả ngắn gọn..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Link hình ảnh (URL)</label>
+                <input type="text" id="svcImage" placeholder="Dán link ảnh vào đây">
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="closeModalService">Hủy</button>
+                <button type="submit" class="btn-save">Lưu dịch vụ</button>
+            </div>
+        </form>
+    </div>
+</div>
+    <script src="/Ung_Dung_Dat_Lich_Massage/assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f4f4; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: "Inter", sans-serif;
+}
+
+#formRegister {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+    color: #333;
+}
+
+.inputRegis {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.inputRegis label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #555;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.inputRegis input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.inputRegis input:focus {
+    border-color: #4285f4; /* Màu xanh khi click vào */
+}
+
+#submitBtn {
+    width: 100%;
+    padding: 12px;
+    background-color: #4285f4; /* Màu xanh chuẩn Google/Figma */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+#submitBtn:hover {
+    background-color: #357ae8;
+}
+
+#askInput {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+#askInput a {
+    color: #4285f4;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Khung chứa input và icon */
+.password-group {
+    position: relative;
+    width: 100%;
+}
+
+/* Tùy chỉnh ô input để không bị chữ đè lên icon */
+.password-group input {
+    width: 100%;
+    padding-right: 40px; /* Chừa chỗ trống bên phải cho con mắt */
+}
+
+/* Định vị con mắt */
+.password-group i {
+    position: absolute;
+    right: 15px;      /* Cách lề phải 15px */
+    top: 50%;         /* Căn giữa theo chiều dọc */
+    transform: translateY(-50%); /* Kỹ thuật căn giữa chuẩn */
+    cursor: pointer;
+    color: #666;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.password-group i:hover {
+    color: #4285f4; /* Đổi màu khi di chuột vào cho xịn */
+}
+
+#error-message{
+    color: red;
+}
+
+
+/* Đăng nhập */
+/* 1. Căn chỉnh tổng thể */
+
+/* 2. Khung Form chính */
+#formLogin {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ cho sang */
+    width: 100%;
+    max-width: 400px;
+}
+
+#formLogin h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* 3. Cấu trúc các ô nhập liệu */
+.inputLogin {
+    margin-bottom: 20px;
+}
+
+.inputLogin label {
+    font-weight: 600;
+    color: #555;
+}
+
+.inputLogin input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+/* Hiệu ứng khi click vào ô nhập */
+.inputLogin input:focus {
+    border-color: #4481eb;
+}
+
+/* 4. Nhóm mật khẩu có chứa Icon */
+.password-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-group i {
+    cursor: pointer;
+    color: #666;
+}
+
+#askInputLogin {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+}
+
+#askInputLogin a {
+    color: #4285f4;
+    text-decoration: none;
+    font-weight: 600;
+}
+#banner{
+    background: url("../../banner.svg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

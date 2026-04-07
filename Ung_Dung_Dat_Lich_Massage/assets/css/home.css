@@ -1,0 +1,207 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: #1F2937;
+    position: fixed;
+    width: 100%;
+}
+#title-header{
+    color: white;
+    font-size: 23.9px;
+    font-style: Bold;
+    line-height: 28px;
+    margin: 11.5px 0px;
+}
+#nav-header a{
+    color:white;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 0px 10px;
+}
+#userInfo{
+  color:yellow;
+}
+#banner{
+    background:  linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),url("/Ung_Dung_Dat_Lich_Massage/banner.svg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height:745px;
+}
+
+#content{
+    height: 156px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 40px;
+}
+#content p{
+    font-size: larger;
+}
+#content button{
+    background-color: #2563EB;
+    color: white;
+    border:none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor:pointer;
+    transition: all 0.3s ease;
+}
+#content button:hover{
+    transform: scale(1.1);
+}
+#item-body{
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ padding: 50px;
+ gap:30px;
+}
+#item-candy{
+    display:flex;
+    justify-content: center;
+    gap:30px;
+}
+.item{
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 7px;   
+}
+.item img{
+  width: 100%;
+}
+.text-item{
+    padding: 15px 0px 15px 30px;
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+
+.text-item button{
+    margin-right: 280px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #2563EB;
+    color:white;
+    border: 0px solid #2563EB;
+     cursor:pointer;
+    transition: all 0.3s ease;
+}
+.text-item button:hover{
+    transform: scale(1.1);
+}
+
+.footer {
+  background: #1f2937;
+  color: #d1d5db;
+  padding: 50px 0 20px;
+}
+
+.footer-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-col h3 {
+  color: white;
+  margin-bottom: 15px;
+}
+
+.footer-col p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.social a {
+  color: #9ca3af;
+  margin-right: 15px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.social a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid #374151;
+  margin-top: 30px;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* ===== TABLET ===== */
+@media (max-width: 1024px) {
+  #item-candy {
+    flex-wrap: wrap;
+  }
+
+  .item {
+    width: 45%;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    padding: 10px 0;
+  }
+
+  #nav-header {
+    margin-top: 5px;
+  }
+
+  #banner {
+    height: 500px;
+    padding: 20px;
+  }
+
+  #content h1 {
+    font-size: 24px;
+  }
+
+  #content p {
+    font-size: 14px;
+  }
+
+  #item-candy {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .item {
+    width: 90%;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+}
